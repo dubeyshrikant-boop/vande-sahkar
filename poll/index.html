@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>पतसंस्थांच्या अडचणी · आपले मत</title>
+<meta name="description" content="आपल्या पतसंस्थेच्या सर्वात महत्त्वाच्या ५ अडचणी क्रमाने निवडा.">
+<meta property="og:title" content="पतसंस्थांच्या खऱ्या अडचणी — आपले मत द्या">
+<meta property="og:description" content="१२ पैकी आपल्या संस्थेच्या सर्वात महत्त्वाच्या ५ अडचणी क्रमाने निवडा. फक्त २ मिनिटे.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b2140; --muted:#6b5f80; --bg:#fff8ee; --card:#ffffff;
+  --gold:#e0a93b; --maroon:#7a1f3d; --orange:#e8590c; --teal:#0e8a7d; --blue:#2554c7; --pink:#d6336c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:Mukta,"Noto Sans Devanagari",sans-serif;color:var(--ink);line-height:1.55;min-height:100vh;overflow-x:hidden}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 16px 120px}
+.hero{border-radius:26px;padding:26px 20px 22px;color:#fff;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#7a1f3d 0%,#c2410c 45%,#e0a93b 100%);box-shadow:0 18px 40px rgba(122,31,61,.28)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero:before{width:220px;height:220px;right:-70px;top:-80px}
+.hero:after{width:160px;height:160px;left:-60px;bottom:-70px}
+.tag{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 16px;font-weight:600;font-size:15px;line-height:1.6}
+.hero h1{font-family:"Rozha One",serif;font-weight:400;font-size:clamp(30px,7vw,44px);line-height:1.45;margin:12px 0 6px;padding-top:4px}
+.hero p{font-size:17px;opacity:.95;line-height:1.6}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.steps span{background:#fff;color:var(--maroon);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px;line-height:1.6}
+.sec{margin-top:22px;background:var(--card);border-radius:22px;padding:18px 16px;box-shadow:0 10px 26px rgba(43,33,64,.08);border:1.5px solid #f1dfb8}
+.sec h2{font-size:20px;font-weight:800;line-height:1.5;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec h2 i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px;flex:none}
+label.f{display:block;font-weight:600;font-size:15px;margin:10px 0 4px;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;font-size:17px;line-height:1.5;padding:10px 12px;border:2px solid #ecd9b0;border-radius:14px;background:#fffdf8;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(232,89,12,.12)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #ecd9b0;background:#fffdf8;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;line-height:1.5;cursor:pointer;user-select:none}
+.chip.on{background:linear-gradient(135deg,#0e8a7d,#14b8a6);color:#fff;border-color:#0e8a7d}
+.hint{background:linear-gradient(90deg,#fff1d6,#ffe3ec);border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.6;margin-bottom:12px}
+.hint b{color:var(--maroon)}
+.list{display:grid;gap:10px}
+.prob{position:relative;display:flex;gap:12px;align-items:center;padding:12px 12px 12px 10px;border-radius:18px;cursor:pointer;user-select:none;
+  background:#fff;border:2px solid #efe2c6;transition:transform .15s,box-shadow .15s,border-color .15s}
+.prob:active{transform:scale(.985)}
+.prob .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#fff}
+.prob .tx{font-size:16.5px;font-weight:600;line-height:1.55;padding:2px 0}
+.prob .rk{flex:none;margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  border:2.5px dashed #e3cf9f;color:#c9b07a;font-weight:800;font-size:20px;line-height:1}
+.prob.sel{border-color:transparent;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.prob.sel .rk{border:3px solid #fff;color:#fff;font-size:22px;animation:pop .35s ease}
+.prob.dim{opacity:.55}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,248,238,.92);backdrop-filter:blur(10px);border-top:1.5px solid #f1dfb8}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.meter{flex:1}
+.meter .lb{font-size:14.5px;font-weight:600;line-height:1.5;color:var(--muted)}
+.meter .tr{height:10px;border-radius:99px;background:#f0e4c8;overflow:hidden;margin-top:3px}
+.meter .fl{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d6336c,#e8590c,#e0a93b,#0e8a7d);transition:width .35s}
+.btn{border:0;border-radius:16px;padding:12px 22px;font:inherit;font-size:18px;font-weight:800;line-height:1.5;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#7a1f3d,#e8590c);box-shadow:0 10px 22px rgba(122,31,61,.3)}
+.btn[disabled]{opacity:.45;box-shadow:none;cursor:not-allowed}
+.err{color:#c92a2a;font-weight:600;font-size:15px;margin-top:6px;display:none;line-height:1.5}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:22px;line-height:1.6}
+.done{display:none;text-align:center;padding:30px 18px}
+.done .big{width:110px;height:110px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:56px;color:#fff;
+  background:linear-gradient(135deg,#0e8a7d,#14b8a6);box-shadow:0 16px 34px rgba(14,138,125,.35);animation:pop .5s ease}
+.done h2{font-family:"Rozha One",serif;font-weight:400;font-size:34px;line-height:1.5;color:var(--teal);padding-top:4px}
+.done ol{text-align:left;max-width:520px;margin:14px auto 0;background:#fff;border-radius:18px;padding:14px 18px 14px 40px;border:1.5px solid #f1dfb8}
+.done li{font-weight:600;line-height:1.6;margin:4px 0}
+.share{display:inline-block;margin-top:18px;text-decoration:none}
+</style>
+</head>
+<body>
+<canvas id="dots"></canvas>
+<div class="wrap">
+
+<div id="formView">
+  <div class="hero">
+    <span class="tag">पतसंस्था सर्वेक्षण · २०२६-२७</span>
+    <h1>आपल्या पतसंस्थेच्या<br>खऱ्या अडचणी कोणत्या?</h1>
+    <p>खालील १२ पैकी आपल्यासाठी <b>सर्वात महत्त्वाच्या ५ अडचणी</b> क्रमाने निवडा.<br>आपल्या उत्तरांवरून संस्थांसाठी उपयोगी साधने तयार होतील.</p>
+    <div class="steps"><span>① माहिती भरा</span><span>② क्रमाने टॅप करा</span><span>③ पाठवा</span></div>
+  </div>
+
+  <div class="sec">
+    <h2><i style="background:linear-gradient(135deg,#2554c7,#1e3a8a)">१</i>संस्थेची माहिती</h2>
+    <label class="f" for="soc">संस्थेचे नाव *</label>
+    <input id="soc" autocomplete="organization" placeholder="उदा. श्री गणेश नागरी सहकारी पतसंस्था">
+    <div class="grid2">
+      <div><label class="f" for="dist">जिल्हा *</label>
+        <select id="dist"><option value="">— निवडा —</option></select></div>
+      <div><label class="f" for="mob">मोबाईल नंबर *</label><input id="mob" type="tel" inputmode="numeric" maxlength="10" placeholder="१० अंकी नंबर"></div>
+    </div>
+    <label class="f">संस्थेचा प्रकार *</label>
+    <div class="chips" data-name="type">
+      <span class="chip">नागरी</span><span class="chip">ग्रामीण</span><span class="chip">पगारदार</span><span class="chip">महिला</span><span class="chip">इतर</span>
+    </div>
+    <label class="f">आपले पद *</label>
+    <div class="chips" data-name="role">
+      <span class="chip">अध्यक्ष</span><span class="chip">उपाध्यक्ष</span><span class="chip">संचालक</span><span class="chip">व्यवस्थापक / CEO</span><span class="chip">कर्मचारी</span><span class="chip">इतर</span>
+    </div>
+    <label class="f" for="nm">आपले नाव</label><input id="nm" autocomplete="name" placeholder="ऐच्छिक">
+  </div>
+
+  <div class="sec">
+    <h2><i style="background:linear-gradient(135deg,#e8590c,#7a1f3d)">२</i>अडचणी क्रमाने निवडा</h2>
+    <div class="hint">सर्वात मोठ्या अडचणीवर <b>आधी</b> टॅप करा. तिला <b>क्रमांक १</b> मिळेल, पुढच्याला <b>२</b>, असे जास्तीत जास्त <b>५</b>.<br>चुकले तर त्याच अडचणीवर पुन्हा टॅप करा, ती निघून जाईल.</div>
+    <div class="list" id="list"></div>
+    <label class="f" for="oth" style="margin-top:16px">यादीत नसलेली दुसरी मोठी अडचण असल्यास लिहा</label>
+    <textarea id="oth" rows="2" placeholder="ऐच्छिक"></textarea>
+  </div>
+
+  <div class="foot">आपली माहिती फक्त सर्वेक्षणासाठी वापरली जाईल.<br>सहकार मित्र · Boffin Meta</div>
+</div>
+
+<div id="doneView" class="done">
+  <div class="big">✓</div>
+  <h2>धन्यवाद!</h2>
+  <p style="font-size:17px">आपले मत मिळाले. आपण निवडलेला क्रम:</p>
+  <ol id="myList"></ol>
+  <a class="btn share" id="shareBtn" href="#">📲 इतर संस्थांना WhatsApp वर पाठवा</a>
+  <div class="foot">सहकार मित्र · Boffin Meta</div>
+</div>
+
+</div>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="meter"><div class="lb" id="lb">० / ५ अडचणी निवडल्या</div><div class="tr"><div class="fl" id="fl"></div></div>
+    <div class="err" id="err"></div></div>
+  <button class="btn" id="send" disabled>पाठवा ➜</button>
+</div></div>
+
+<script>
+/* ===== जवाब कहाँ जाएँ (Google Form) — सेटअप के समय भरा जाता है ===== */
+const CFG = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLScjLdPHCY37ssVmtRZNrZ1CeZBtiEpg25sKtoW1qibawUlVhg/formResponse",
+  f: { soc:"entry.261246952", dist:"entry.2071255147", type:"entry.1306422076", role:"entry.669635793", nm:"entry.1531470845",
+       mob:"entry.697494573", r1:"entry.1127607281", r2:"entry.995130711", r3:"entry.1224168245", r4:"entry.1935584734",
+       r5:"entry.746578864", oth:"entry.292959092", code:"entry.1020915993" }
+};
+
+const P = [
+ ["📊","संस्थेची खरी आर्थिक स्थिती (CRAR, नियम ३५ ची मर्यादा, अपेक्षित ऑडिट वर्ग) वेळेवर कळत नाही","#2554c7","#1e3a8a"],
+ ["🧾","नियामक मंडळ पोर्टलवर दरमहा MIS व नमुना एन-२ भरणे किचकट व वेळखाऊ आहे","#0e8a7d","#0b5f57"],
+ ["🗓️","मासिक संचालक सभा व वार्षिक सभेची नोटीस, विषयपत्रिका, ठराव व इतिवृत्त कायद्याप्रमाणे तयार करणे अवघड","#7c3aed","#4c1d95"],
+ ["🔍","लेखापरीक्षणासाठी ताळेबंद, कर्ज-ठेव याद्या व माहिती पत्रक जमवताना धावपळ होते","#e8590c","#9a3412"],
+ ["📢","नवीन परिपत्रके व शासन निर्णय वेळेवर कळत नाहीत; जुन्या नियमाप्रमाणे काम होते","#d6336c","#9d174d"],
+ ["⏰","वैधानिक मुदती (विवरणपत्रे, वार्षिक सभा, दोष दुरुस्ती) लक्षात राहत नाहीत आणि विभागाला पत्रे कशी लिहायची ते सुचत नाही","#ca8a04","#854d0e"],
+ ["💰","नफा वाटप, लाभांश व कर्ज-ठेव व्याजदर ठरवताना योग्य मार्गदर्शन मिळत नाही","#16a34a","#14532d"],
+ ["📐","CD Ratio, CRR-SLR, स्प्रेड, खर्च प्रमाण यांसारखी प्रमाणके हाताने काढावी लागतात","#4f46e5","#312e81"],
+ ["❓","कायदा, नियम, उपविधीबाबत रोजच्या प्रश्नांना (कर्ज मर्यादा, अपात्रता इ.) लगेच उत्तर मिळत नाही","#db2777","#831843"],
+ ["🗳️","संचालक निवडणूक व संचालक आढावा यांची कागदपत्रे तयार करणे अवघड","#b45309","#78350f"],
+ ["🏦","गुंतवणुकीसाठी (FD) कोणत्या बँकेत, कोणत्या योजनेत किती व्याजदर आहे ते लगेच कळत नाही","#0891b2","#155e75"],
+ ["📉","एनपीए यादी व तरतूद काढणे, नियामक मंडळाला एनपीए अहवाल देणे आणि थकबाकी वसुली (नोटिसा, वसुली दाखले)","#c92a2a","#7f1d1d"]
+];
+const DIST = ["नागपूर","वर्धा","भंडारा","गोंदिया","चंद्रपूर","गडचिरोली","अमरावती","अकोला","वाशिम","यवतमाळ","बुलढाणा",
+ "अहिल्यानगर","छत्रपती संभाजीनगर","बीड","धाराशिव","धुळे","हिंगोली","जळगाव","जालना","कोल्हापूर","लातूर","मुंबई शहर","मुंबई उपनगर",
+ "नांदेड","नंदुरबार","नाशिक","पालघर","परभणी","पुणे","रायगड","रत्नागिरी","सांगली","सातारा","सिंधुदुर्ग","सोलापूर","ठाणे"];
+const DEV = n => String(n).replace(/\d/g,d=>"०१२३४५६७८९"[d]);
+
+const $ = id => document.getElementById(id);
+DIST.forEach(d=>{const o=document.createElement("option");o.textContent=d;$("dist").appendChild(o)});
+const chosen = {};
+document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{
+  const c=e.target.closest(".chip"); if(!c) return;
+  g.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); c.classList.add("on"); chosen[g.dataset.name]=c.textContent; check();
+}));
+
+let order = [];
+const list = $("list");
+P.forEach((p,i)=>{
+  const d=document.createElement("div"); d.className="prob"; d.dataset.i=i;
+  d.innerHTML=`<div class="ic" style="background:linear-gradient(135deg,${p[2]},${p[3]})">${p[0]}</div><div class="tx">${p[1]}</div><div class="rk">+</div>`;
+  d.onclick=()=>{ const k=order.indexOf(i);
+    if(k>=0) order.splice(k,1); else if(order.length<5) order.push(i); else { flash("जास्तीत जास्त ५ अडचणी. आधी एखादी काढा."); return; }
+    paint(); if(navigator.vibrate) navigator.vibrate(15); };
+  list.appendChild(d);
+});
+function paint(){
+  list.querySelectorAll(".prob").forEach(el=>{
+    const i=+el.dataset.i,k=order.indexOf(i),rk=el.querySelector(".rk");
+    if(k>=0){el.classList.add("sel");el.classList.remove("dim");el.style.background=`linear-gradient(135deg,${P[i][2]}18,#fff 60%)`;
+      rk.textContent=DEV(k+1);rk.style.background=`linear-gradient(135deg,${P[i][2]},${P[i][3]})`;}
+    else{el.classList.remove("sel");el.style.background="";rk.textContent="+";rk.style.background="";el.classList.toggle("dim",order.length===5);}
+  });
+  $("lb").textContent=`${DEV(order.length)} / ५ अडचणी निवडल्या`;
+  $("fl").style.width=(order.length*20)+"%"; check();
+}
+function flash(m){const e=$("err");e.textContent=m;e.style.display="block";clearTimeout(flash.t);flash.t=setTimeout(()=>e.style.display="none",3000);}
+function check(){$("send").disabled=!(order.length>0);}
+
+$("send").onclick=async()=>{
+  const soc=$("soc").value.trim(),dist=$("dist").value;
+  if(!soc){flash("संस्थेचे नाव भरा.");$("soc").focus();scrollTo({top:0,behavior:"smooth"});return;}
+  if(!dist){flash("जिल्हा निवडा.");$("dist").focus();return;}
+  if(!chosen.type){flash("संस्थेचा प्रकार निवडा.");return;}
+  if(!chosen.role){flash("आपले पद निवडा.");return;}
+  const mob=$("mob").value.trim().replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d)).replace(/\D/g,"");
+  if(!/^[6-9]\d{9}$/.test(mob)){flash("योग्य १० अंकी मोबाईल नंबर भरा.");$("mob").focus();return;}
+  const v={soc,dist,type:chosen.type,role:chosen.role,nm:$("nm").value.trim(),mob,oth:$("oth").value.trim(),
+    code:order.map(i=>"P"+String(i+1).padStart(2,"0")).join(">")};
+  order.forEach((i,k)=>v["r"+(k+1)]=`P${String(i+1).padStart(2,"0")} ${P[i][1]}`);
+  $("send").disabled=true; $("send").textContent="पाठवत आहे…";
+  try{
+    if(!CFG.action) throw new Error("cfg");
+    const fd=new FormData(); for(const k in CFG.f){ if(CFG.f[k]) fd.append(CFG.f[k], v[k]||""); }
+    await fetch(CFG.action,{method:"POST",mode:"no-cors",body:fd});
+  }catch(e){ $("send").disabled=false; $("send").textContent="पाठवा ➜"; flash("पाठवता आले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा."); return; }
+  try{localStorage.setItem("pp_done","1")}catch(e){}
+  $("myList").innerHTML=order.map(i=>`<li>${P[i][0]} ${P[i][1]}</li>`).join("");
+  $("formView").style.display="none"; $("bar").style.display="none"; $("doneView").style.display="block"; scrollTo({top:0});
+  burst();
+};
+$("shareBtn").href="https://wa.me/?text="+encodeURIComponent("आपल्या पतसंस्थेच्या ५ सर्वात मोठ्या अडचणी कोणत्या? २ मिनिटांत आपले मत द्या: "+location.href.split("#")[0]);
+
+/* moving dots background */
+const cv=$("dots"),cx=cv.getContext("2d");let W,H,pts=[];
+const COL=["#e8590c","#0e8a7d","#2554c7","#d6336c","#e0a93b","#7c3aed"];
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;
+  const n=Math.min(60,Math.round(innerWidth/16));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,
+  vx:(Math.random()-.5)*.5*devicePixelRatio,vy:(Math.random()-.5)*.5*devicePixelRatio,r:(1.5+Math.random()*3)*devicePixelRatio,c:COL[Math.random()*COL.length|0]}));}
+let sparks=[];
+function burst(){for(let i=0;i<90;i++){const a=Math.random()*6.28,s=(2+Math.random()*6)*devicePixelRatio;
+  sparks.push({x:W/2,y:H*.25,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,life:90,c:COL[i%COL.length]});}}
+function tick(){cx.clearRect(0,0,W,H);const L=130*devicePixelRatio;
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<L){cx.strokeStyle=`rgba(224,169,59,${.22*(1-d/L)})`;cx.lineWidth=devicePixelRatio;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
+  for(const p of pts){cx.globalAlpha=.55;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();}
+  sparks=sparks.filter(s=>s.life-->0);for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.15*devicePixelRatio;
+    cx.globalAlpha=Math.max(0,s.life/90);cx.fillStyle=s.c;cx.fillRect(s.x,s.y,5*devicePixelRatio,5*devicePixelRatio);}
+  cx.globalAlpha=1;requestAnimationFrame(tick);}
+addEventListener("resize",rs);rs();tick();
+</script>
+</body>
+</html>
