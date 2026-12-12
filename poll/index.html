@@ -53,6 +53,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 
 .prob.sel{border-color:transparent;box-shadow:0 10px 24px rgba(0,0,0,.12)}
 .prob.sel .rk{border:3px solid #fff;color:#fff;font-size:22px;animation:pop .35s ease}
 .prob.dim{opacity:.55}
+.all{margin-top:14px;display:flex;gap:12px;align-items:center;padding:14px 12px;border-radius:18px;cursor:pointer;user-select:none;
+  border:2.5px dashed #7a1f3d;background:linear-gradient(135deg,#fff1d6,#ffe3ec)}
+.all .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(135deg,#7a1f3d,#e8590c)}
+.all .tx{font-size:17px;font-weight:800;line-height:1.55;color:#7a1f3d;padding:2px 0}
+.all .tx small{display:block;font-weight:600;font-size:14.5px;color:#6b5f80;line-height:1.55}
+.all .rk{flex:none;margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2.5px dashed #c9a27a;color:#c9a27a;font-weight:800;font-size:22px;line-height:1}
+.all.sel{border-style:solid;box-shadow:0 10px 24px rgba(122,31,61,.2)}
+.all.sel .rk{border:3px solid #fff;color:#fff;background:linear-gradient(135deg,#0e8a7d,#14b8a6);animation:pop .35s ease}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
   background:rgba(255,248,238,.92);backdrop-filter:blur(10px);border-top:1.5px solid #f1dfb8}
@@ -111,6 +119,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 
     <h2><i style="background:linear-gradient(135deg,#e8590c,#7a1f3d)">२</i>अडचणी क्रमाने निवडा</h2>
     <div class="hint">सर्वात मोठ्या अडचणीवर <b>आधी</b> टॅप करा. तिला <b>क्रमांक १</b> मिळेल, पुढच्याला <b>२</b>, असे जास्तीत जास्त <b>५</b>.<br>चुकले तर त्याच अडचणीवर पुन्हा टॅप करा, ती निघून जाईल.</div>
     <div class="list" id="list"></div>
+    <div class="all" id="allCard"><div class="ic">१३</div>
+      <div class="tx">वरील सर्व १२ अडचणी आमच्या संस्थेत आहेत<small>हे निवडले तरी, सर्वात मोठ्या ५ अडचणी वर क्रमाने निवडल्यास आम्हाला अधिक मदत होईल.</small></div>
+      <div class="rk">+</div></div>
     <label class="f" for="oth" style="margin-top:16px">यादीत नसलेली दुसरी मोठी अडचण असल्यास लिहा</label>
     <textarea id="oth" rows="2" placeholder="ऐच्छिक"></textarea>
   </div>
@@ -171,7 +182,7 @@ document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{
   g.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); c.classList.add("on"); chosen[g.dataset.name]=c.textContent; check();
 }));
 
-let order = [];
+let order = [], allSel = false;
 const list = $("list");
 P.forEach((p,i)=>{
   const d=document.createElement("div"); d.className="prob"; d.dataset.i=i;
@@ -188,11 +199,12 @@ function paint(){
       rk.textContent=DEV(k+1);rk.style.background=`linear-gradient(135deg,${P[i][2]},${P[i][3]})`;}
     else{el.classList.remove("sel");el.style.background="";rk.textContent="+";rk.style.background="";el.classList.toggle("dim",order.length===5);}
   });
-  $("lb").textContent=`${DEV(order.length)} / ५ अडचणी निवडल्या`;
+  $("lb").textContent=`${DEV(order.length)} / ५ अडचणी निवडल्या`+(allSel?" · सर्व अडचणी ✓":"");
   $("fl").style.width=(order.length*20)+"%"; check();
 }
+$("allCard").onclick=()=>{allSel=!allSel;const c=$("allCard");c.classList.toggle("sel",allSel);c.querySelector(".rk").textContent=allSel?"✓":"+";paint();if(navigator.vibrate)navigator.vibrate(15);};
 function flash(m){const e=$("err");e.textContent=m;e.style.display="block";clearTimeout(flash.t);flash.t=setTimeout(()=>e.style.display="none",3000);}
-function check(){$("send").disabled=!(order.length>0);}
+function check(){$("send").disabled=!(order.length>0||allSel);}
 
 $("send").onclick=async()=>{
   const soc=$("soc").value.trim(),dist=$("dist").value;
@@ -203,7 +215,7 @@ $("send").onclick=async()=>{
   const mob=$("mob").value.trim().replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d)).replace(/\D/g,"");
   if(!/^[6-9]\d{9}$/.test(mob)){flash("योग्य १० अंकी मोबाईल नंबर भरा.");$("mob").focus();return;}
   const v={soc,dist,type:chosen.type,role:chosen.role,nm:$("nm").value.trim(),mob,oth:$("oth").value.trim(),
-    code:order.map(i=>"P"+String(i+1).padStart(2,"0")).join(">")};
+    code:(allSel?"ALL;":"")+order.map(i=>"P"+String(i+1).padStart(2,"0")).join(">")};
   order.forEach((i,k)=>v["r"+(k+1)]=`P${String(i+1).padStart(2,"0")} ${P[i][1]}`);
   $("send").disabled=true; $("send").textContent="पाठवत आहे…";
   try{
@@ -212,7 +224,7 @@ $("send").onclick=async()=>{
     await fetch(CFG.action,{method:"POST",mode:"no-cors",body:fd});
   }catch(e){ $("send").disabled=false; $("send").textContent="पाठवा ➜"; flash("पाठवता आले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा."); return; }
   try{localStorage.setItem("pp_done","1")}catch(e){}
-  $("myList").innerHTML=order.map(i=>`<li>${P[i][0]} ${P[i][1]}</li>`).join("");
+  $("myList").innerHTML=(allSel?`<li style="list-style:none;margin-left:-22px;color:#7a1f3d">✅ वरील सर्व १२ अडचणी आमच्या संस्थेत आहेत</li>`:"")+order.map(i=>`<li>${P[i][0]} ${P[i][1]}</li>`).join("");
   $("formView").style.display="none"; $("bar").style.display="none"; $("doneView").style.display="block"; scrollTo({top:0});
   burst();
 };
